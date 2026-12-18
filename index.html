@@ -3095,8 +3095,9 @@ async function onClick(e){
 }
 const _q=userHome;
 userHome=(me,m)=>{const h=_q(me,m);if(S.tab!=="home"||S.vwiz||isATM(me))return h;
- const bt='<button class="main" data-act="qt" style="margin-top:6px">⚡ تحويل سريع</button>',re=/(<button[^>]*data-act="vtr"[^>]*>[\s\S]*?<\/button>)/;
- return re.test(h)?h.replace(re,(s0)=>s0+bt):'<div class="glass">'+bt+'</div>'+h};
+ // quick transfer (and the shop row added later) get their own card on top of home — never inside the Visa card; the old "تحويل أموال" button is taken out of the Visa card too
+ const bt='<button class="main" data-act="qt" style="margin-top:6px">⚡ تحويل سريع</button>',vt=/<button[^>]*data-act="vtr"[^>]*>[\s\S]*?<\/button>/g;
+ return '<div class="glass">'+bt+'</div>'+h.replace(vt,"")};
 const _a=act;
 act=async function(a,id){if(a==="qt"){open();return}if(a==="logout")close();return _a(a,id)};
 })();
@@ -3109,27 +3110,25 @@ act=async function(a,id){if(a==="qt"){open();return}if(a==="logout")close();retu
 #shop button{-webkit-tap-highlight-color:transparent;transition:transform .12s}
 #shop button:active{transform:scale(.96)}
 #shop .si{max-width:680px;margin:0 auto;padding:0 14px}
-#shop .top{position:sticky;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;background:var(--card);border-bottom:1px solid var(--sep);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%)}
-#shop .shh{display:flex;align-items:center;gap:10px}
-#shop .ib{width:42px;height:42px;padding:0;border-radius:50%;font-size:24px;display:flex;align-items:center;justify-content:center;flex:none;margin:0}
-#shop .tt{flex:1;min-width:0}
-#shop .tt h2{margin:0;font-size:21px;line-height:1.2}
-#shop .tt .sm{margin:0}
-#shop .bal{text-align:end;padding:6px 12px;border-radius:14px;background:var(--tint-bg);border:1px solid var(--sep);flex:none}
-#shop .bal small{display:block;font-size:11px;color:var(--t2)}
-#shop .bal b{font-size:15px;color:var(--acc,var(--tint))}
-#shop .sq{position:relative;margin-top:10px}
+#shop .top{position:sticky;top:0;z-index:5;padding:calc(6px + env(safe-area-inset-top,0px)) 0 6px;background:var(--card);border-bottom:1px solid var(--sep);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%)}
+#shop .shh{display:flex;align-items:center;gap:8px}
+#shop .shh h2{flex:1;margin:0;font-size:18px;line-height:1;white-space:nowrap}
+#shop .ib{width:34px;height:34px;padding:0;border-radius:50%;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none;margin:0}
+#shop .bal{flex:none;display:flex;align-items:baseline;gap:6px;padding:11px 12px;border-radius:16px;background:var(--tint-bg);border:1px solid var(--sep)}
+#shop .bal small{font-size:11px;color:var(--t2)}
+#shop .bal b{font-size:14px;color:var(--acc,var(--tint));white-space:nowrap}
+#shop .sr{display:flex;gap:8px;align-items:center;padding-top:10px}
+#shop .sq{position:relative;flex:1;min-width:0;margin:0}
 #shop .sq span{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);opacity:.7;pointer-events:none}
 #shop .sq input{margin:0;padding-inline-start:42px;border-radius:16px}
-#shop .sht{display:flex;gap:6px;margin-top:10px;padding:4px;border-radius:16px;background:var(--fill);border:1px solid var(--sep)}
-#shop .sht button{flex:1;margin:0;padding:9px 6px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--t2);border-radius:12px}
+#shop .sht{display:flex;gap:4px;margin-top:6px;padding:3px;border-radius:14px;background:var(--fill);border:1px solid var(--sep)}
+#shop .sb{display:flex;align-items:center;gap:6px;flex:none;margin:0}
+#shop .sb small{font-size:12px;color:var(--t2);white-space:nowrap}
+#shop .sb select{width:auto;margin:0;padding:5px 10px;font-size:13px;border-radius:99px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+#shop .sht button{flex:1;margin:0;padding:6px 4px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--t2);border-radius:11px}
 #shop .sht button.on{background:var(--main-bg)!important;color:var(--main-t)!important;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 #shop em.cnt{font-style:normal;display:inline-block;min-width:18px;padding:0 6px;margin-inline-start:4px;border-radius:99px;background:var(--no);color:#fff;font-size:11px;line-height:18px;text-align:center}
-#shop .srt{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
-#shop .srt::-webkit-scrollbar{display:none}
-#shop .srt button{flex:none;margin:0;padding:6px 14px;font-size:13px;border-radius:99px}
-#shop .srt button.on{background:var(--main-bg)!important;color:var(--main-t)!important;border-color:transparent}
-#shop #sbody{padding-top:14px}
+#shop #sbody{padding-top:10px}
 #shop .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:560px){#shop .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #shop .pc{border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--cardb,var(--sep));box-shadow:var(--shadow,0 8px 24px rgba(0,0,0,.18));display:flex;flex-direction:column}
@@ -3407,11 +3406,10 @@ function draw(){
  const showS=admin||ST==="all";
  const arrow=document.documentElement.dir==="rtl"?"›":"‹";
  const sc=o.scrollTop;
- o.innerHTML=`<div class="top"><div class="si"><div class="shh"><button class="ib" data-sh="close" aria-label="${esc(t("back"))}">${arrow}</button><div class="tt"><h2>🛍️ ${t("shop")}</h2><div class="sm">${t("sub",{n:PR.filter(live).length})}</div></div>${me?`<div class="bal"><small>${t("bal")}</small><b>${money(me.balance||0)}</b></div>`:""}</div>
- ${showS?`<div class="sq"><span>🔍</span><input id="sq" type="search" placeholder="${esc(t("search"))}" value="${esc(Q)}" autocomplete="off"></div>`:""}
- <div class="sht">${tabs.map(x=>`<button data-sh="tab" data-id="${x[0]}" class="${ST===x[0]?"on":""}">${x[1]}${x[2]>0?`<em class="cnt">${x[2]}</em>`:""}</button>`).join("")}</div>
- ${showS?`<div class="srt">${[["new",t("sNew")],["low",t("sLow")],["high",t("sHigh")]].map(x=>`<button data-sh="sort" data-id="${x[0]}" class="${SO===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>`:""}</div></div>
- <div class="si"><div id="sbody" class="${ANI?"anim":""}">${bodyHTML()}</div></div>
+ const sortSel=showS?`<label class="sb"><small>Sort by</small><select id="ss">${[["new",t("sNew")],["low",t("sLow")],["high",t("sHigh")]].map(x=>`<option value="${x[0]}"${SO===x[0]?" selected":""}>${x[1]}</option>`).join("")}</select></label>`:"";
+ o.innerHTML=`<div class="top"><div class="si"><div class="shh"><button class="ib" data-sh="close" aria-label="${esc(t("back"))}">${arrow}</button><h2>🛍️ Shop</h2>${sortSel}</div>
+ <div class="sht">${tabs.map(x=>`<button data-sh="tab" data-id="${x[0]}" class="${ST===x[0]?"on":""}">${x[1]}${x[2]>0?`<em class="cnt">${x[2]}</em>`:""}</button>`).join("")}</div></div></div>
+ <div class="si">${showS||me?`<div class="sr">${showS?`<div class="sq"><span>🔍</span><input id="sq" type="search" placeholder="${esc(t("search"))}" value="${esc(Q)}" autocomplete="off"></div>`:""}${me?`<div class="bal"><small>${t("bal")}</small><b>${money(me.balance||0)}</b></div>`:""}</div>`:""}<div id="sbody" class="${ANI?"anim":""}">${bodyHTML()}</div></div>
  ${!admin&&!sheet&&!EF&&(ST==="all"||ST==="offers")?`<button class="main fab" data-sh="add">＋ ${t("add")}</button>`:""}${sheet}<input type="file" id="shp" accept="image/*" multiple hidden>`;
  o.style.overflowY=sheet?"hidden":"auto";
  o.scrollTop=sc;ANI=false;SHA=false;dirty=false}
@@ -3436,6 +3434,7 @@ function onInput(e){
  if(EF){const m={"sf-t":"title","sf-d":"desc","sf-p":"price","sf-m":"min"}[id];if(m)EF[m]=e.target.value}
 }
 async function onChange(e){
+ if(e.target.id==="ss"){SO=e.target.value;ANI=true;draw();return}
  if(e.target.id!=="shp"||!EF)return;
  const fs=[...e.target.files];e.target.value="";
  try{for(const f of fs){if(EF.imgs.length>=2){msgT=t("e2");break}EF.imgs.push(await shrink(f))}}catch(er){toast("✖")}
@@ -3545,6 +3544,30 @@ act=async function(a,id){
  if(a==="tab"&&id==="market"){open();return}
  if(a==="logout"||a==="sw-bank"||a==="sw-ham")close();
  return _a(a,id)};
+})();
+</script>
+
+<script>
+// v9.1: first-run seed — on a brand-new (empty) database create the ATM account (password ATM1612) and the Hamza account (activation code, he sets his own password). Runs once; the bank can delete/change them later and they will NOT come back.
+(function(){
+const iv=setInterval(async()=>{
+ if(typeof db==="undefined"||!db||!S.ready)return;clearInterval(iv);
+ try{
+  const seedRef=db.collection("settings").doc("seed");
+  const sd=await seedRef.get({source:"server"});
+  if(sd.exists)return;
+  const any=await db.collection("accounts").limit(1).get({source:"server"});
+  if(!any.empty){await seedRef.set({done:true,at:Date.now(),skipped:true});return}
+  const F=firebase.firestore.FieldValue;
+  await db.runTransaction(async tx=>{
+   const s=await tx.get(seedRef);if(s.exists)return;
+   const now=Date.now(),code=genCode();
+   tx.set(db.collection("accounts").doc("a_atm"),{name:"ATM",pin:"ATM1612",balance:0,t:now});
+   tx.set(db.collection("accounts").doc("a_hamza"),{name:"Hamza",pin:"",setup:code,balance:(typeof START_BAL==="number"?START_BAL:10000),t:now+1});
+   tx.set(seedRef,{done:true,at:now});
+  });
+ }catch(e){console.warn("seed:",e)}
+},700);
 })();
 </script>
 
